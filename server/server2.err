@@ -1,0 +1,281 @@
+(node:14268) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[31m[Nest] 30592  - [39m2026/05/27 18:02:42 [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[40101] 401 - Invalid credentials[39m
+UnauthorizedException: Invalid credentials
+    at AuthController.login (C:\Users\yjx\Desktop\project_sdd\server\src\modules\auth\auth.controller.ts:50:17)
+[31m[Nest] 10008  - [39m2026/05/27 18:08:07 [31m  ERROR[39m [38;5;3m[NestApplication] [39m[31mError: listen EADDRINUSE: address already in use :::3000[39m[38;5;3m +3ms[39m
+node:net:1940
+    const ex = new UVExceptionWithHostPort(err, 'listen', address, port);
+               ^
+
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at ExpressAdapter.listen (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\platform-express\adapters\express-adapter.js:95:32)
+    at C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\nest-application.js:183:30
+    at new Promise (<anonymous>)
+    at NestApplication.listen (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\nest-application.js:173:16)
+    at async bootstrap (C:\Users\yjx\Desktop\project_sdd\server\src\main.ts:33:3) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+
+Node.js v24.13.0
+[31m[Nest] 39060  - [39m2026/05/27 18:10:16 [31m  ERROR[39m [38;5;3m[NestApplication] [39m[31mError: listen EADDRINUSE: address already in use :::3000[39m[38;5;3m +3ms[39m
+node:net:1940
+    const ex = new UVExceptionWithHostPort(err, 'listen', address, port);
+               ^
+
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at ExpressAdapter.listen (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\platform-express\adapters\express-adapter.js:95:32)
+    at C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\nest-application.js:183:30
+    at new Promise (<anonymous>)
+    at NestApplication.listen (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\nest-application.js:173:16)
+    at async bootstrap (C:\Users\yjx\Desktop\project_sdd\server\src\main.ts:33:3) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+
+Node.js v24.13.0
+node:internal/modules/cjs/loader:1424
+  throw err;
+  ^
+
+Error: Cannot find module '@/common/constants/di-tokens'
+Require stack:
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\application\auth.use-case.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.controller.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.module.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\app.module.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\main.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.require (node:internal/modules/cjs/loader:1504:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (C:\Users\yjx\Desktop\project_sdd\server\src\modules\auth\application\auth.use-case.ts:3:1)
+    at Module._compile (node:internal/modules/cjs/loader:1761:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\application\\auth.use-case.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\auth.controller.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\auth.module.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\app.module.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\main.js'
+  ]
+}
+
+Node.js v24.13.0
+node:internal/modules/cjs/loader:1424
+  throw err;
+  ^
+
+Error: Cannot find module '@/common/constants/di-tokens'
+Require stack:
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\application\auth.use-case.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.controller.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.module.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\app.module.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\main.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.require (node:internal/modules/cjs/loader:1504:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (C:\Users\yjx\Desktop\project_sdd\server\src\modules\auth\application\auth.use-case.ts:3:1)
+    at Module._compile (node:internal/modules/cjs/loader:1761:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\application\\auth.use-case.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\auth.controller.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\auth.module.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\app.module.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\main.js'
+  ]
+}
+
+Node.js v24.13.0
+node:internal/modules/cjs/loader:1424
+  throw err;
+  ^
+
+Error: Cannot find module '@/common/constants/di-tokens'
+Require stack:
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\application\auth.use-case.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.controller.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.module.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\app.module.js
+- C:\Users\yjx\Desktop\project_sdd\server\dist\main.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.require (node:internal/modules/cjs/loader:1504:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (C:\Users\yjx\Desktop\project_sdd\server\src\modules\auth\application\auth.use-case.ts:3:1)
+    at Module._compile (node:internal/modules/cjs/loader:1761:14) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\application\\auth.use-case.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\auth.controller.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\modules\\auth\\auth.module.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\app.module.js',
+    'C:\\Users\\yjx\\Desktop\\project_sdd\\server\\dist\\main.js'
+  ]
+}
+
+Node.js v24.13.0
+[31m[Nest] 40216  - [39m2026/05/27 18:34:47 [31m  ERROR[39m [38;5;3m[NestApplication] [39m[31mError: listen EADDRINUSE: address already in use :::3000[39m[38;5;3m +3ms[39m
+node:net:1940
+    const ex = new UVExceptionWithHostPort(err, 'listen', address, port);
+               ^
+
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+    at listenInCluster (node:net:1997:12)
+    at Server.listen (node:net:2102:7)
+    at ExpressAdapter.listen (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\platform-express\adapters\express-adapter.js:95:32)
+    at C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\nest-application.js:183:30
+    at new Promise (<anonymous>)
+    at NestApplication.listen (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\nest-application.js:173:16)
+    at async bootstrap (C:\Users\yjx\Desktop\project_sdd\server\src\main.ts:33:3) {
+  code: 'EADDRINUSE',
+  errno: -4091,
+  syscall: 'listen',
+  address: '::',
+  port: 3000
+}
+
+Node.js v24.13.0
+[31m[Nest] 8552  - [39m2026/05/27 18:35:02 [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39m[31mNest can't resolve dependencies of the ApplicationUseCase (IApplicationRepository, ITimelineRepository, IJobRepository, ICompanyRepository, IResumeRepository, INotificationRepository, IInterviewApprovalRepository, IResumeCompletenessService, ?). Please make sure that the argument "IUserRepository" at index [8] is available in the ApplicationsModule context.
+
+Potential solutions:
+- Is ApplicationsModule a valid NestJS module?
+- If "IUserRepository" is a provider, is it part of the current ApplicationsModule?
+- If "IUserRepository" is exported from a separate @Module, is that module imported within ApplicationsModule?
+  @Module({
+    imports: [ /* the Module containing "IUserRepository" */ ]
+  })
+[39m
+Error: Nest can't resolve dependencies of the ApplicationUseCase (IApplicationRepository, ITimelineRepository, IJobRepository, ICompanyRepository, IResumeRepository, INotificationRepository, IInterviewApprovalRepository, IResumeCompletenessService, ?). Please make sure that the argument "IUserRepository" at index [8] is available in the ApplicationsModule context.
+
+Potential solutions:
+- Is ApplicationsModule a valid NestJS module?
+- If "IUserRepository" is a provider, is it part of the current ApplicationsModule?
+- If "IUserRepository" is exported from a separate @Module, is that module imported within ApplicationsModule?
+  @Module({
+    imports: [ /* the Module containing "IUserRepository" */ ]
+  })
+
+    at Injector.lookupComponentInParentModules (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:262:19)
+    at async Injector.resolveComponentInstance (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:215:33)
+    at async resolveParam (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:129:38)
+    at async Promise.all (index 8)
+    at async Injector.resolveConstructorParams (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:144:27)
+    at async Injector.loadInstance (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:70:13)
+    at async Injector.loadProvider (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:98:9)
+    at async C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\instance-loader.js:56:13
+    at async Promise.all (index 3)
+    at async InstanceLoader.createInstancesOfProviders (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\instance-loader.js:55:9)
+[31m[Nest] 31160  - [39m2026/05/27 18:35:10 [31m  ERROR[39m [38;5;3m[ExceptionHandler] [39m[31mNest can't resolve dependencies of the ApplicationUseCase (IApplicationRepository, ITimelineRepository, IJobRepository, ICompanyRepository, IResumeRepository, INotificationRepository, IInterviewApprovalRepository, IResumeCompletenessService, ?). Please make sure that the argument "IUserRepository" at index [8] is available in the ApplicationsModule context.
+
+Potential solutions:
+- Is ApplicationsModule a valid NestJS module?
+- If "IUserRepository" is a provider, is it part of the current ApplicationsModule?
+- If "IUserRepository" is exported from a separate @Module, is that module imported within ApplicationsModule?
+  @Module({
+    imports: [ /* the Module containing "IUserRepository" */ ]
+  })
+[39m
+Error: Nest can't resolve dependencies of the ApplicationUseCase (IApplicationRepository, ITimelineRepository, IJobRepository, ICompanyRepository, IResumeRepository, INotificationRepository, IInterviewApprovalRepository, IResumeCompletenessService, ?). Please make sure that the argument "IUserRepository" at index [8] is available in the ApplicationsModule context.
+
+Potential solutions:
+- Is ApplicationsModule a valid NestJS module?
+- If "IUserRepository" is a provider, is it part of the current ApplicationsModule?
+- If "IUserRepository" is exported from a separate @Module, is that module imported within ApplicationsModule?
+  @Module({
+    imports: [ /* the Module containing "IUserRepository" */ ]
+  })
+
+    at Injector.lookupComponentInParentModules (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:262:19)
+    at async Injector.resolveComponentInstance (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:215:33)
+    at async resolveParam (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:129:38)
+    at async Promise.all (index 8)
+    at async Injector.resolveConstructorParams (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:144:27)
+    at async Injector.loadInstance (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:70:13)
+    at async Injector.loadProvider (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\injector.js:98:9)
+    at async C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\instance-loader.js:56:13
+    at async Promise.all (index 3)
+    at async InstanceLoader.createInstancesOfProviders (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\core\injector\instance-loader.js:55:9)
+node:internal/modules/cjs/loader:1424
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\yjx\Desktop\project_sdd\server\dist\main'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.13.0
+node:internal/modules/cjs/loader:1424
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\yjx\Desktop\project_sdd\server\dist\main'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.13.0
+node:internal/modules/cjs/loader:1424
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\yjx\Desktop\project_sdd\server\dist\main'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1421:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1059:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1064:22)
+    at Module._load (node:internal/modules/cjs/loader:1227:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.13.0

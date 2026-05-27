@@ -1,0 +1,40 @@
+[31m[Nest] 27152  - [39m2026/05/27 18:28:58 [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[40101] 401 - Invalid credentials[39m
+UnauthorizedException: Invalid credentials
+    at AuthController.login (C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.controller.js:47:27)
+[31m[Nest] 27152  - [39m2026/05/27 18:29:05 [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[40101] 401 - Invalid credentials[39m
+UnauthorizedException: Invalid credentials
+    at AuthController.login (C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.controller.js:47:27)
+[31m[Nest] 27152  - [39m2026/05/27 18:29:09 [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[40101] 401 - Invalid or expired token[39m
+UnauthorizedException: Invalid or expired token
+    at JwtAuthGuard.handleRequest (C:\Users\yjx\Desktop\project_sdd\server\dist\common\guards\jwt-auth.guard.js:15:26)
+    at C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\passport\dist\auth.guard.js:44:124
+    at C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\passport\dist\auth.guard.js:83:24
+    at allFailed (C:\Users\yjx\Desktop\project_sdd\server\node_modules\passport\lib\middleware\authenticate.js:110:18)
+    at attempt (C:\Users\yjx\Desktop\project_sdd\server\node_modules\passport\lib\middleware\authenticate.js:183:28)
+    at strategy.fail (C:\Users\yjx\Desktop\project_sdd\server\node_modules\passport\lib\middleware\authenticate.js:314:9)
+    at JwtStrategy.authenticate (C:\Users\yjx\Desktop\project_sdd\server\node_modules\passport-jwt\lib\strategy.js:96:21)
+    at attempt (C:\Users\yjx\Desktop\project_sdd\server\node_modules\passport\lib\middleware\authenticate.js:378:16)
+    at authenticate (C:\Users\yjx\Desktop\project_sdd\server\node_modules\passport\lib\middleware\authenticate.js:379:7)
+    at C:\Users\yjx\Desktop\project_sdd\server\node_modules\@nestjs\passport\dist\auth.guard.js:88:3
+[31m[Nest] 27152  - [39m2026/05/27 18:29:10 [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[40101] 401 - Invalid credentials[39m
+UnauthorizedException: Invalid credentials
+    at AuthController.login (C:\Users\yjx\Desktop\project_sdd\server\dist\modules\auth\auth.controller.js:47:27)
+[31m[Nest] 27152  - [39m2026/05/27 18:32:43 [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[50000] 500 - Internal server error[39m
+PrismaClientKnownRequestError: 
+Invalid `this.prisma.notification.create()` invocation in
+C:\Users\yjx\Desktop\project_sdd\server\dist\modules\notifications\infrastructure\prisma-notification.repository.js:55:40
+
+  52     });
+  53 }
+  54 async save(notification) {
+→ 55     await this.prisma.notification.create(
+Foreign key constraint violated on the fields: (`receiverId`)
+    at ei.handleRequestError (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@prisma\client\runtime\library.js:121:7268)
+    at ei.handleAndLogRequestError (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@prisma\client\runtime\library.js:121:6593)
+    at ei.request (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@prisma\client\runtime\library.js:121:6300)
+    at async a (C:\Users\yjx\Desktop\project_sdd\server\node_modules\@prisma\client\runtime\library.js:130:9551)
+    at async PrismaNotificationRepository.save (C:\Users\yjx\Desktop\project_sdd\server\dist\modules\notifications\infrastructure\prisma-notification.repository.js:55:9)
+    at async ApplicationUseCase.submitApplication (C:\Users\yjx\Desktop\project_sdd\server\dist\modules\applications\application\application.use-case.js:113:9)
+[31m[Nest] 27152  - [39m2026/05/27 18:32:49 [31m  ERROR[39m [38;5;3m[AllExceptionsFilter] [39m[31m[50000] 500 - Internal server error[39m
+Error: Candidate has already applied for this job
+    at ApplicationUseCase.submitApplication (C:\Users\yjx\Desktop\project_sdd\server\dist\modules\applications\application\application.use-case.js:79:19)

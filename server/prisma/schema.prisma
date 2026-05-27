@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CANDIDATE
+  HR
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+model User {
+  id        String    @id @default(cuid())
+  phone     String    @unique
+  password  String
+  name      String?
+  role      UserRole  @default(CANDIDATE)
+  status    UserStatus @default(ACTIVE)
+  avatar    String?
+
+  companyId String?
+  company   Company?  @relation("CompanyUsers", fields: [companyId], references: [id])
+
+  resumes       Resume[]       @relation("UserResumes")
+  applications  Application[]  @relation("CandidateApplications")
+  sentMessages  Notification[] @relation("SenderMessages")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([companyId])
+  @@index([phone])
+}
+
+enum CompanyStatus {
+  ACTIVE
+  DISABLED
+}
+
+model Company {
+  id          String        @id @default(cuid())
+  name        String        @unique
+  logo        String?
+  description String?
+  scale       String?
+  industry    String?
+  address     String?
+  website     String?
+  status      CompanyStatus @default(ACTIVE)
+
+  users        User[]         @relation("CompanyUsers")
+  jobs         Job[]
+  applications Application[]  @relation("CompanyApplications")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  INTERNSHIP
+}
+
+enum JobStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Job {
+  id          String    @id @default(cuid())
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id])
+  title       String
+  department  String?
+  location    String?
+  type        JobType
+  salaryMin   Int
+  salaryMax   Int
+  description String
+  requirements String?
+  headcount   Int
+  status      JobStatus @default(ACTIVE)
+  deadline    DateTime?
+  publishedAt DateTime  @default(now())
+
+  applications Application[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([companyId])
+  @@index([status])
+}
+
+model Resume {
+  id        String  @id @default(cuid())
+  userId    String
+  user      User    @relation("UserResumes", fields: [userId], references: [id])
+  isDefault Boolean @default(false)
+  name      String
+
+  basicInfo       Json
+  jobIntention    Json?
+  educations      Json
+  workExperiences Json?
+  projects        Json?
+  skills          Json
+  attachment      String?
+  completeness    Int    @default(0)
+
+  applications Application[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+enum ApplicationStatus {
+  APPLIED
+  VIEWED
+  INTERVIEW_INVITED
+  INTERVIEW_PASSED
+  OFFER_SENT
+  OFFER_ACCEPTED
+  OFFER_DECLINED
+  NOT_SUITABLE
+  WITHDRAWN
+}
+
+model Application {
+  id          String    @id @default(cuid())
+  candidateId String
+  candidate   User      @relation("CandidateApplications", fields: [candidateId], references: [id])
+  jobId       String
+  job         Job       @relation(fields: [jobId], references: [id])
+  companyId   String
+  company     Company   @relation("CompanyApplications", fields: [companyId], references: [id])
+  resumeId    String
+  resume      Resume    @relation(fields: [resumeId], references: [id])
+  status      ApplicationStatus @default(APPLIED)
+  isDeleted   Boolean   @default(false)
+
+  interviewTime      DateTime?
+  interviewLocation  String?
+  interviewer        String?
+  interviewNotes     String?
+
+  offerSalary       Int?
+  offerOnboardDate  DateTime?
+  offerBenefits     String?
+  offerSentAt       DateTime?
+  offerResponseAt   DateTime?
+
+  notSuitableReason String?
+
+  timeline         ApplicationTimeline[]
+  interviewApprovals InterviewApproval[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([candidateId, jobId])
+  @@index([companyId, status])
+  @@index([candidateId, status])
+  @@index([jobId])
+}
+
+model ApplicationTimeline {
+  id            String            @id @default(cuid())
+  applicationId String
+  application   Application       @relation(fields: [applicationId], references: [id])
+  fromStatus    ApplicationStatus?
+  toStatus      ApplicationStatus
+  operatorId    String?
+  remark        String?
+
+  createdAt DateTime @default(now())
+
+  @@index([applicationId])
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model InterviewApproval {
+  id            String         @id @default(cuid())
+  applicationId String
+  application   Application    @relation(fields: [applicationId], references: [id])
+  approverId    String
+  status        ApprovalStatus @default(PENDING)
+  comment       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([applicationId])
+}
+
+enum NotificationType {
+  APPLICATION_SUBMITTED
+  RESUME_VIEWED
+  INTERVIEW_INVITED
+  INTERVIEW_RESPONDED
+  APPROVAL_RESULT
+  MARKED_NOT_SUITABLE
+  OFFER_SENT
+  OFFER_RESPONDED
+  COMPANY_DISABLED
+}
+
+model Notification {
+  id         String           @id @default(cuid())
+  receiverId String
+  receiver   User             @relation("SenderMessages", fields: [receiverId], references: [id])
+  type       NotificationType
+  title      String
+  content    String
+  isRead     Boolean          @default(false)
+  relatedId  String?
+
+  createdAt DateTime @default(now())
+
+  @@index([receiverId, isRead])
+}
